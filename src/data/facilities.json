@@ -1,0 +1,102 @@
+[
+  {
+    "type": "research_lab",
+    "name": "Research Lab",
+    "description": "Generates Scientific Progress each year. Higher tiers unlock specialized research paths.",
+    "maxLevel": 5,
+    "buildCostFunding": 200,
+    "buildCostYears": { "min": 3, "max": 5 },
+    "upgradeCostFunding": 150,
+    "resourceRates": { "sp": 10 }
+  },
+  {
+    "type": "field_ops_center",
+    "name": "Field Operations Center",
+    "description": "Required for covert missions. Generates Intel passively and enables the Operations project track.",
+    "maxLevel": 3,
+    "buildCostFunding": 350,
+    "buildCostYears": { "min": 4, "max": 7 },
+    "upgradeCostFunding": 200,
+    "resourceRates": { "intel": 5 }
+  },
+  {
+    "type": "simulation_chamber",
+    "name": "Simulation Chamber",
+    "description": "Enables defense simulations and passively increases Readiness over time.",
+    "maxLevel": 3,
+    "buildCostFunding": 300,
+    "buildCostYears": { "min": 3, "max": 6 },
+    "upgradeCostFunding": 175,
+    "resourceRates": { "readiness": 0.5 }
+  },
+  {
+    "type": "council_hall",
+    "name": "Council Hall",
+    "description": "Improves political outcomes and generates Funding through ongoing coalition diplomacy.",
+    "maxLevel": 3,
+    "buildCostFunding": 250,
+    "buildCostYears": { "min": 2, "max": 4 },
+    "upgradeCostFunding": 150,
+    "resourceRates": { "funding": 20, "publicMorale": 0.5 }
+  },
+  {
+    "type": "personnel_academy",
+    "name": "Personnel Academy",
+    "description": "Trains and levels up staff. Enables auto-recruitment of higher-skill personnel over time.",
+    "maxLevel": 3,
+    "buildCostFunding": 200,
+    "buildCostYears": { "min": 2, "max": 4 },
+    "upgradeCostFunding": 125,
+    "resourceRates": {}
+  },
+  {
+    "type": "fabrication_bay",
+    "name": "Fabrication Bay",
+    "description": "Required to produce physical defense assets. Generates Readiness through continuous output.",
+    "maxLevel": 3,
+    "buildCostFunding": 400,
+    "buildCostYears": { "min": 5, "max": 8 },
+    "upgradeCostFunding": 225,
+    "resourceRates": { "readiness": 1 }
+  },
+  {
+    "type": "communications_array",
+    "name": "Communications Array",
+    "description": "Monitors global signals and coordinates HORIZON's field networks. Increases Intel yield and stabilises public perception.",
+    "maxLevel": 3,
+    "buildCostFunding": 280,
+    "buildCostYears": { "min": 3, "max": 5 },
+    "upgradeCostFunding": 160,
+    "resourceRates": { "intel": 8, "publicMorale": 0.5 }
+  },
+  {
+    "type": "medical_bay",
+    "name": "Medical Bay",
+    "description": "Provides healthcare to all HORIZON personnel. Reduces burnout and sustains morale across long campaigns.",
+    "maxLevel": 3,
+    "buildCostFunding": 220,
+    "buildCostYears": { "min": 2, "max": 4 },
+    "upgradeCostFunding": 130,
+    "resourceRates": { "publicMorale": 1 }
+  },
+  {
+    "type": "armory",
+    "name": "Armory",
+    "description": "Stores, maintains, and distributes HORIZON's defensive hardware. Direct and sustained Readiness output.",
+    "maxLevel": 4,
+    "buildCostFunding": 350,
+    "buildCostYears": { "min": 4, "max": 6 },
+    "upgradeCostFunding": 200,
+    "resourceRates": { "readiness": 2 }
+  },
+  {
+    "type": "power_grid",
+    "name": "Power Grid",
+    "description": "Provides reliable power to all HORIZON facilities and sells surplus energy, generating consistent Funding.",
+    "maxLevel": 3,
+    "buildCostFunding": 320,
+    "buildCostYears": { "min": 3, "max": 6 },
+    "upgradeCostFunding": 180,
+    "resourceRates": { "funding": 30 }
+  }
+]

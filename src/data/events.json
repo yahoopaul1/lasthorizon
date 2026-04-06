@@ -1,0 +1,630 @@
+[
+  {
+    "id": "era1_whistleblower",
+    "name": "The Whistleblower",
+    "era": 1,
+    "triggerYearsRemaining": 375,
+    "description": "A senior HORIZON analyst is threatening to expose the program. They have partial documentation and a media contact. You have 48 hours.",
+    "choices": [
+      {
+        "id": "buy_silence",
+        "label": "Buy Their Silence",
+        "description": "Offer a generous severance arrangement and a quiet retirement. Works most of the time, but a failed bribe becomes a scandal.",
+        "probability": 0.70,
+        "effects":     { "funding": -300, "publicMorale": 5 },
+        "failEffects": { "publicMorale": -40, "funding": -300 },
+        "riskLevel": "medium",
+        "isDefault": false
+      },
+      {
+        "id": "compromise_deal",
+        "label": "Covert Compromise Arrangement",
+        "description": "Use HORIZON's intelligence assets to reach a discreet compromise. Less direct than a bribe — harder to trace if exposed.",
+        "probability": 0.80,
+        "effects":     { "intel": -30, "publicMorale": -5 },
+        "failEffects": { "publicMorale": -25, "intel": -60 },
+        "riskLevel": "medium",
+        "isDefault": true
+      },
+      {
+        "id": "force_retirement",
+        "label": "Force Early Retirement",
+        "description": "Exercise legal and institutional pressure to remove them immediately. Not elegant, but highly reliable.",
+        "probability": 0.90,
+        "effects":     { "publicMorale": -15, "funding": -100 },
+        "failEffects": { "publicMorale": -30, "funding": -100 },
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era1_signal_leak",
+    "name": "The Signal Leaks",
+    "era": 1,
+    "triggerYearsRemaining": 350,
+    "description": "A government analyst has leaked fragments of the Veil signal to an investigative journalist. The story is hours from breaking. HORIZON must respond before public panic spirals out of control.",
+    "choices": [
+      {
+        "id": "deny",
+        "label": "Deny Everything",
+        "description": "Issue a coordinated denial across allied governments. Effective short-term, but a failed cover-up causes severe trust damage.",
+        "probability": 0.80,
+        "effects":     { "publicMorale": -10, "funding": 150 },
+        "failEffects": { "publicMorale": -40, "funding": 50 },
+        "riskLevel": "medium",
+        "isDefault": true
+      },
+      {
+        "id": "partial_disclosure",
+        "label": "Controlled Disclosure",
+        "description": "Admit a 'detected anomaly' without revealing HORIZON. Costly to morale, but unlocks emergency government funding if the narrative holds.",
+        "probability": 0.65,
+        "effects":     { "publicMorale": -20, "funding": 400 },
+        "failEffects": { "publicMorale": -50, "funding": 200 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "discredit",
+        "label": "Discredit the Journalist",
+        "description": "Use HORIZON's influence to destroy the source's credibility. Burns intel assets — and a failure leaves both story and reputation intact.",
+        "probability": 0.60,
+        "effects":     { "publicMorale": 5, "funding": 75, "intel": -25 },
+        "failEffects": { "publicMorale": -20, "intel": -50 },
+        "riskLevel": "high",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era1_funding_crisis",
+    "name": "Coalition Budget Freeze",
+    "era": 1,
+    "triggerYearsRemaining": 325,
+    "description": "A coordinated global recession has cut government surpluses. Three coalition members have suspended their HORIZON contributions. There is no pain-free option here.",
+    "choices": [
+      {
+        "id": "emergency_reallocation",
+        "label": "Emergency Internal Reallocation",
+        "description": "Divert HORIZON's own reserves to cover the gap. Immediate hit, but no political exposure.",
+        "probability": 1.0,
+        "effects":     { "funding": -500, "publicMorale": -10 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": true
+      },
+      {
+        "id": "lobbying_blitz",
+        "label": "Emergency Lobbying Blitz",
+        "description": "Attempt to restore contributions through back-channel pressure. Works if the political climate is right — disastrous if it backfires.",
+        "probability": 0.60,
+        "effects":     { "funding": -200, "publicMorale": 5 },
+        "failEffects": { "funding": -500, "publicMorale": -20 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "accept_cuts",
+        "label": "Accept the Cuts",
+        "description": "Let the contributions lapse. Painful but certain — no risk of making things worse.",
+        "probability": 1.0,
+        "effects":     { "funding": -800 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era1_satellite_anomaly",
+    "name": "The Telescope Problem",
+    "era": 1,
+    "triggerYearsRemaining": 300,
+    "description": "A private aerospace company has independently detected the Veil signal on their deep-space array. Their CEO is preparing a press conference for next week.",
+    "choices": [
+      {
+        "id": "acquire_company",
+        "label": "Acquire the Company",
+        "description": "Buy the firm quietly before the press conference. Absorbs the risk and gains their research — but a failed acquisition leaks money and draws attention.",
+        "probability": 0.75,
+        "effects":     { "funding": -600, "intel": 60, "sp": 40 },
+        "failEffects": { "funding": -400, "publicMorale": -20 },
+        "riskLevel": "medium",
+        "isDefault": false
+      },
+      {
+        "id": "discredit_data",
+        "label": "Discredit Their Data",
+        "description": "Plant doubt in the scientific community about the validity of their readings. Effective, but the truth has a way of reasserting itself.",
+        "probability": 0.65,
+        "effects":     { "publicMorale": -10, "intel": 30 },
+        "failEffects": { "publicMorale": -45 },
+        "riskLevel": "high",
+        "isDefault": true
+      },
+      {
+        "id": "recruit_ceo",
+        "label": "Recruit the CEO Directly",
+        "description": "Approach them privately with the truth and an offer to join HORIZON. Expensive, but guaranteed — they either accept or are bound by an NDA.",
+        "probability": 1.0,
+        "effects":     { "funding": -300, "intel": 40, "publicMorale": 10 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era2_pandemic_scare",
+    "name": "The Pandemic Diversion",
+    "era": 2,
+    "triggerYearsRemaining": 275,
+    "description": "A novel respiratory virus is spreading across coalition nations. Governments are redirecting emergency funds away from HORIZON. You can fight it, exploit it, or endure it.",
+    "choices": [
+      {
+        "id": "containment_support",
+        "label": "Full Containment Support",
+        "description": "Redirect HORIZON logistics to assist outbreak response. Costly but earns enormous public goodwill.",
+        "probability": 1.0,
+        "effects":     { "funding": -800, "publicMorale": 25 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": true
+      },
+      {
+        "id": "quiet_operations",
+        "label": "Maintain Quiet Operations",
+        "description": "Stay out of the response entirely. HORIZON keeps running; the world doesn't notice.",
+        "probability": 1.0,
+        "effects":     { "funding": -300, "publicMorale": -10 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      },
+      {
+        "id": "exploit_for_cover",
+        "label": "Exploit It for Operational Cover",
+        "description": "Use the outbreak as distraction for covert HORIZON activities. High upside if it works — catastrophic morale hit if anyone notices.",
+        "probability": 0.60,
+        "effects":     { "intel": 60, "funding": -100 },
+        "failEffects": { "publicMorale": -35, "intel": -20 },
+        "riskLevel": "high",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era2_splinter_program",
+    "name": "The Splinter Nation",
+    "era": 2,
+    "triggerYearsRemaining": 250,
+    "description": "Intelligence suggests a non-coalition nation has independently decoded the signal and begun its own classified weapons program. They are not sharing data with HORIZON. This threatens to fragment the global coalition.",
+    "choices": [
+      {
+        "id": "negotiate",
+        "label": "Diplomatic Integration",
+        "description": "Offer the nation a seat at HORIZON's council in exchange for full data sharing. Expensive, but unifies humanity's response.",
+        "probability": 0.85,
+        "effects":     { "funding": -400, "intel": 100, "publicMorale": 15 },
+        "failEffects": { "funding": -200, "intel": 50 },
+        "riskLevel": "low",
+        "isDefault": true
+      },
+      {
+        "id": "covert_acquisition",
+        "label": "Covert Data Extraction",
+        "description": "Send agents to acquire their research covertly. Massive intel gain — but if exposed, the political fallout could be catastrophic.",
+        "probability": 0.55,
+        "effects":     { "intel": 150, "publicMorale": -40 },
+        "failEffects": { "intel": -30, "publicMorale": -80, "funding": -200 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "ignore",
+        "label": "Monitor and Ignore",
+        "description": "Track their progress but do not engage. Saves resources now, but lets a rival program grow unchecked.",
+        "probability": 0.80,
+        "effects":     { "funding": 100 },
+        "failEffects": { "funding": 50, "intel": -30 },
+        "riskLevel": "medium",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era2_military_coup",
+    "name": "The Hostile Transition",
+    "era": 2,
+    "triggerYearsRemaining": 225,
+    "description": "A key coalition member has undergone a military takeover. The new regime is hostile to international commitments and is reviewing all foreign agreements — including HORIZON.",
+    "choices": [
+      {
+        "id": "negotiate_regime",
+        "label": "Negotiate with the New Regime",
+        "description": "Attempt a back-channel deal with the junta. Moderate success, but failure burns both funding and credibility.",
+        "probability": 0.60,
+        "effects":     { "funding": -300, "intel": 40 },
+        "failEffects": { "funding": -600, "publicMorale": -20 },
+        "riskLevel": "medium",
+        "isDefault": true
+      },
+      {
+        "id": "support_resistance",
+        "label": "Covertly Support the Resistance",
+        "description": "Quietly back opposition groups to restore the coalition government. High-risk geopolitical play — but restores full coalition membership on success.",
+        "probability": 0.50,
+        "effects":     { "publicMorale": 20, "intel": 50, "funding": -200 },
+        "failEffects": { "publicMorale": -40, "intel": -30 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "extract_assets",
+        "label": "Quietly Extract HORIZON Assets",
+        "description": "Withdraw personnel and equipment from the country before the crackdown. Safe but slow — HORIZON loses the relationship permanently.",
+        "probability": 1.0,
+        "effects":     { "funding": -200, "intel": 20 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era2_rogue_signal",
+    "name": "Detected",
+    "era": 2,
+    "triggerYearsRemaining": 200,
+    "description": "HORIZON's deep-space communications network has been picked up by a foreign intelligence agency. They don't know what they're looking at — yet. Every day is a countdown.",
+    "choices": [
+      {
+        "id": "deny_and_scramble",
+        "label": "Deny and Scramble Frequencies",
+        "description": "Issue a cover story and rotate communication frequencies. Works if done fast — catastrophic if they've already decoded anything.",
+        "probability": 0.70,
+        "effects":     { "intel": -40, "readiness": 20 },
+        "failEffects": { "publicMorale": -30, "intel": -80 },
+        "riskLevel": "medium",
+        "isDefault": true
+      },
+      {
+        "id": "negotiate_nda",
+        "label": "Negotiate a Non-Disclosure Agreement",
+        "description": "Approach them quietly with partial truths and an NDA. Expensive and risky — but buying their silence brings them into the fold.",
+        "probability": 0.75,
+        "effects":     { "funding": -300, "intel": 30, "publicMorale": 10 },
+        "failEffects": { "funding": -200, "intel": -20, "publicMorale": -20 },
+        "riskLevel": "medium",
+        "isDefault": false
+      },
+      {
+        "id": "go_dark",
+        "label": "Go Dark — Suspend Network for 5 Years",
+        "description": "Shut down the exposed network entirely. Guaranteed safety, but HORIZON loses years of surveillance capability.",
+        "probability": 1.0,
+        "effects":     { "intel": -80, "readiness": -60 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era2_deep_space_relay",
+    "name": "The Orbital Window",
+    "era": 2,
+    "triggerYearsRemaining": 175,
+    "description": "A rare orbital alignment allows construction of a deep-space monitoring relay that would dramatically improve early-warning capabilities. The window closes in months. Investment decisions must be made now.",
+    "choices": [
+      {
+        "id": "full_investment",
+        "label": "Full Investment — Complete Relay",
+        "description": "Commit everything to building the full relay array. Transformative readiness gain — but a construction failure loses both funding and readiness.",
+        "probability": 0.70,
+        "effects":     { "funding": -1000, "readiness": 150, "intel": 80 },
+        "failEffects": { "funding": -800, "readiness": -50, "intel": -30 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "partial_relay",
+        "label": "Partial Relay — Core Sensors Only",
+        "description": "Build the essential monitoring components within budget. Guaranteed moderate improvement.",
+        "probability": 1.0,
+        "effects":     { "funding": -400, "readiness": 60 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": true
+      },
+      {
+        "id": "pass",
+        "label": "Pass — Preserve Resources",
+        "description": "Skip the opportunity entirely. The window closes and the advantage is lost, but HORIZON keeps its funding.",
+        "probability": 1.0,
+        "effects":     { "funding": 100 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era2_coalition_fracture",
+    "name": "Coalition at War",
+    "era": 2,
+    "triggerYearsRemaining": 150,
+    "description": "Two major coalition nations have entered armed conflict with each other. HORIZON's joint projects in both countries are in jeopardy. There are no good options — only varying degrees of damage.",
+    "choices": [
+      {
+        "id": "broker_peace",
+        "label": "Broker an Emergency Peace",
+        "description": "Use HORIZON's backroom influence to negotiate a ceasefire. Enormously expensive — and if it fails, HORIZON is exposed as a political actor.",
+        "probability": 0.55,
+        "effects":     { "funding": -800, "publicMorale": 30, "intel": 20 },
+        "failEffects": { "funding": -600, "publicMorale": -30 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "support_stronger_side",
+        "label": "Back the Stronger Side",
+        "description": "Quietly throw support behind the nation likely to win. Limits long-term damage at the cost of the other coalition member.",
+        "probability": 1.0,
+        "effects":     { "funding": -300, "publicMorale": -20, "intel": 30 },
+        "failEffects": {},
+        "riskLevel": "medium",
+        "isDefault": true
+      },
+      {
+        "id": "stay_neutral",
+        "label": "Stay Neutral — Wait It Out",
+        "description": "Do nothing and absorb the disruption. Morale and intel take a hit, but HORIZON remains officially neutral.",
+        "probability": 1.0,
+        "effects":     { "funding": -200, "publicMorale": -10, "intel": -30 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era3_alien_artefact",
+    "name": "First Contact — Object",
+    "era": 3,
+    "triggerYearsRemaining": 125,
+    "description": "Field teams have recovered a functional alien artefact from a confirmed landing site — the first physical Veil object in human hands. The research potential is extraordinary. The risk is entirely unknown.",
+    "choices": [
+      {
+        "id": "full_study",
+        "label": "Full Study Program — Unlock It",
+        "description": "Commit to a complete research program. Transformative scientific gain — but the artefact could be a trap, a beacon, or simply unstable.",
+        "probability": 0.60,
+        "effects":     { "sp": 300, "readiness": 50, "intel": 80 },
+        "failEffects": { "sp": -100, "readiness": -80 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "secure_observe",
+        "label": "Secure and Observe Only",
+        "description": "Contain the artefact under controlled conditions. Guaranteed safe intelligence gain — no breakthroughs, no disasters.",
+        "probability": 1.0,
+        "effects":     { "readiness": 60, "intel": 40 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": true
+      },
+      {
+        "id": "destroy_it",
+        "label": "Destroy It",
+        "description": "Eliminate the artefact before it can be a liability. Safe, but HORIZON loses irreplaceable intelligence.",
+        "probability": 1.0,
+        "effects":     { "readiness": 30, "publicMorale": 10, "sp": -50 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era3_suppression_experiment",
+    "name": "The Field Experiment",
+    "era": 3,
+    "triggerYearsRemaining": 100,
+    "description": "HORIZON's top physicists have reached a critical juncture in Field Resistance research. A high-risk experiment could shatter a fundamental suppression barrier — or destroy the lab and set the program back decades.",
+    "choices": [
+      {
+        "id": "full_power",
+        "label": "Full Power — Run the Experiment",
+        "description": "Commit everything. Major breakthrough on success — but failure destroys the host facility and the research team's momentum.",
+        "probability": 0.55,
+        "effects":     { "sp": 400, "readiness": 120 },
+        "failEffects": { "sp": -200, "readiness": -80 },
+        "rateEffects": { "sp": 8 },
+        "facilityDestructionOnFail": "random",
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "limited",
+        "label": "Limited Run — Controlled Test",
+        "description": "A cautious partial test. Guaranteed solid gains, no risk of catastrophe.",
+        "probability": 0.90,
+        "effects":     { "sp": 200 },
+        "failEffects": { "sp": 80 },
+        "riskLevel": "low",
+        "isDefault": true
+      },
+      {
+        "id": "abort",
+        "label": "Abort — Too Risky",
+        "description": "Cancel the experiment entirely. Preserve the facility but lose the research team's hard-won momentum.",
+        "probability": 1.0,
+        "effects":     { "sp": -60 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era3_public_crisis",
+    "name": "The Memoir",
+    "era": 3,
+    "triggerYearsRemaining": 75,
+    "description": "A former HORIZON director has published a memoir that stops just short of full disclosure. Journalists are connecting dots publicly. The narrative is slipping. There are no options that don't cost something.",
+    "choices": [
+      {
+        "id": "legal_suppression",
+        "label": "Legal Suppression and Injunction",
+        "description": "Pursue aggressive legal action to suppress distribution. Works most of the time — but a failed injunction becomes front-page news.",
+        "probability": 0.70,
+        "effects":     { "funding": -500, "publicMorale": -10 },
+        "failEffects": { "publicMorale": -50, "funding": -300 },
+        "riskLevel": "medium",
+        "isDefault": true
+      },
+      {
+        "id": "counter_narrative",
+        "label": "Counter-Narrative Campaign",
+        "description": "Flood the zone with alternative explanations and discrediting information. High risk, high cost — catastrophic if the campaign itself is exposed.",
+        "probability": 0.60,
+        "effects":     { "funding": -300, "publicMorale": -20, "intel": -30 },
+        "failEffects": { "publicMorale": -60 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "controlled_partial_disclosure",
+        "label": "Controlled Partial Disclosure",
+        "description": "Get ahead of the story with a carefully managed admission. Hurts now — but limits future damage.",
+        "probability": 1.0,
+        "effects":     { "publicMorale": -35, "funding": -200 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era3_first_strike",
+    "name": "The First Strike",
+    "era": 3,
+    "triggerYearsRemaining": 55,
+    "description": "Alien advance drones have conducted targeted strikes on civilian infrastructure. HORIZON facilities have been flagged as potential next targets. You cannot stop this — only decide how you absorb it.",
+    "choices": [
+      {
+        "id": "emergency_evacuation",
+        "label": "Emergency Evacuation — Abandon One Facility",
+        "description": "Sacrifice a facility to protect your people and preserve resources. One installation is lost, but the damage is contained.",
+        "probability": 1.0,
+        "effects":     { "readiness": -20, "publicMorale": -5 },
+        "failEffects": {},
+        "facilityDestruction": "random",
+        "riskLevel": "medium",
+        "isDefault": false
+      },
+      {
+        "id": "reinforce_and_hold",
+        "label": "Reinforce and Hold",
+        "description": "Fortify all facilities and attempt to ride out the attack. If it works, nothing is lost. If it fails, the damage is severe.",
+        "probability": 0.55,
+        "effects":     { "readiness": -40, "publicMorale": -15 },
+        "failEffects": { "readiness": -150, "publicMorale": -40 },
+        "riskLevel": "high",
+        "isDefault": true
+      },
+      {
+        "id": "tactical_withdrawal",
+        "label": "Tactical Withdrawal — Abandon Positions",
+        "description": "Pull back all HORIZON assets from exposed locations. No facilities are lost, but readiness and morale take a guaranteed heavy hit.",
+        "probability": 1.0,
+        "effects":     { "readiness": -100, "publicMorale": -30 },
+        "failEffects": {},
+        "riskLevel": "low",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era4_advance_scout",
+    "name": "The Veil Scout",
+    "era": 4,
+    "triggerYearsRemaining": 30,
+    "description": "Long-range sensors have detected an anomaly: a small Veil probe has entered the outer solar system. The invasion timeline may be accelerating. This is humanity's first real contact — and your first real test.",
+    "choices": [
+      {
+        "id": "engage",
+        "label": "Deploy Defense Assets",
+        "description": "Attempt to intercept and destroy the probe. High risk, but yields irreplaceable intelligence and proves your systems work.",
+        "probability": 0.65,
+        "effects":     { "intel": 200, "readiness": 80 },
+        "failEffects": { "intel": 80, "readiness": -150, "publicMorale": -30 },
+        "riskLevel": "high",
+        "isDefault": true
+      },
+      {
+        "id": "observe",
+        "label": "Observe Only",
+        "description": "Track the probe passively without engaging. Safe intelligence gathering — you learn without tipping your hand.",
+        "probability": 0.85,
+        "effects":     { "intel": 120 },
+        "failEffects": { "intel": 60 },
+        "riskLevel": "low",
+        "isDefault": false
+      },
+      {
+        "id": "broadcast",
+        "label": "Attempt Communication",
+        "description": "A desperate gamble — open a channel with the Veil. May buy time. May accelerate everything. Catastrophic if they interpret it as aggression.",
+        "probability": 0.30,
+        "effects":     { "publicMorale": 20, "intel": 100, "readiness": 40 },
+        "failEffects": { "publicMorale": -80, "intel": 20, "readiness": -120 },
+        "riskLevel": "high",
+        "isDefault": false
+      }
+    ]
+  },
+  {
+    "id": "era4_mass_defection",
+    "name": "The Withdrawal Crisis",
+    "era": 4,
+    "triggerYearsRemaining": 15,
+    "description": "Fourteen coalition governments are threatening to withdraw from HORIZON in the final hours. They want guarantees of national sovereignty post-invasion. There is almost no time left to respond.",
+    "choices": [
+      {
+        "id": "emergency_summit",
+        "label": "Emergency Summit — Make the Guarantees",
+        "description": "Call an immediate summit and offer binding post-invasion sovereignty guarantees. Enormously expensive in funding and credibility — but may save the coalition.",
+        "probability": 0.65,
+        "effects":     { "funding": -1500, "publicMorale": 40, "readiness": 30 },
+        "failEffects": { "funding": -1000, "publicMorale": -40 },
+        "riskLevel": "high",
+        "isDefault": false
+      },
+      {
+        "id": "accept_partial_loss",
+        "label": "Accept Partial Withdrawal",
+        "description": "Let a portion of the coalition leave. A certain, manageable loss instead of a risky all-or-nothing gamble.",
+        "probability": 1.0,
+        "effects":     { "funding": -600, "publicMorale": -20, "readiness": -40 },
+        "failEffects": {},
+        "riskLevel": "medium",
+        "isDefault": true
+      },
+      {
+        "id": "ultimatum",
+        "label": "Issue an Ultimatum — Stay or Face Consequences",
+        "description": "Threaten dire consequences for withdrawal. A long shot — if it fails, defecting nations sabotage a HORIZON facility on their way out.",
+        "probability": 0.40,
+        "effects":     { "publicMorale": -10, "readiness": 20, "funding": -200 },
+        "failEffects": { "publicMorale": -60, "readiness": -80, "funding": -400 },
+        "facilityDestructionOnFail": "random",
+        "riskLevel": "high",
+        "isDefault": false
+      }
+    ]
+  }
+]

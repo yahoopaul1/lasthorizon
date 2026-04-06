@@ -1,0 +1,135 @@
+[
+  {
+    "id": "delegate_usa",
+    "nation": "United States",
+    "flag": "🇺🇸",
+    "baseDisposition": 1,
+    "concernPool": {
+      "era2": "Demands full financial transparency and congressional oversight of HORIZON.",
+      "era3": "Questions command authority over joint military operations.",
+      "era4": "Insists on American veto power over any final-stand strategy."
+    },
+    "eventModifiers": [
+      { "eventId": "era2_military_coup",     "choiceId": "negotiate_regime",   "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era2_coalition_fracture","choiceId": "broker_peace",       "successDelta": 2,  "failDelta": -1 },
+      { "eventId": "era4_mass_defection",   "choiceId": "emergency_summit",   "successDelta": 1,  "failDelta": -1 }
+    ]
+  },
+  {
+    "id": "delegate_china",
+    "nation": "China",
+    "flag": "🇨🇳",
+    "baseDisposition": 0,
+    "concernPool": {
+      "era2": "Insists on equal representation in all HORIZON command councils.",
+      "era3": "Demands co-authorship of all planetary defense protocols.",
+      "era4": "Requires sovereign veto on final-stand military posture."
+    },
+    "eventModifiers": [
+      { "eventId": "era2_splinter_program",  "choiceId": "negotiate",          "successDelta": 2,  "failDelta": 0  },
+      { "eventId": "era2_splinter_program",  "choiceId": "covert_acquisition", "successDelta": -2, "failDelta": -3 },
+      { "eventId": "era2_coalition_fracture","choiceId": "broker_peace",       "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era2_coalition_fracture","choiceId": "stay_neutral",       "successDelta": 1,  "failDelta": 0  }
+    ]
+  },
+  {
+    "id": "delegate_eu",
+    "nation": "European Union",
+    "flag": "🇪🇺",
+    "baseDisposition": 1,
+    "concernPool": {
+      "era2": "Requires civilian oversight committee with full document access.",
+      "era3": "Demands a public disclosure roadmap before the final decade.",
+      "era4": "Insists on a post-invasion governance and reconstruction framework."
+    },
+    "eventModifiers": [
+      { "eventId": "era1_funding_crisis",    "choiceId": "emergency_reallocation",         "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era2_pandemic_scare",   "choiceId": "containment_support",            "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era2_pandemic_scare",   "choiceId": "exploit_for_cover",              "successDelta": 0,  "failDelta": -2 },
+      { "eventId": "era2_coalition_fracture","choiceId": "broker_peace",                  "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era3_public_crisis",    "choiceId": "controlled_partial_disclosure",  "successDelta": 2,  "failDelta": 0  },
+      { "eventId": "era3_public_crisis",    "choiceId": "counter_narrative",              "successDelta": -2, "failDelta": -3 },
+      { "eventId": "era4_mass_defection",   "choiceId": "emergency_summit",               "successDelta": 1,  "failDelta": -1 }
+    ]
+  },
+  {
+    "id": "delegate_russia",
+    "nation": "Russia",
+    "flag": "🇷🇺",
+    "baseDisposition": -1,
+    "concernPool": {
+      "era2": "Suspects HORIZON is a Western intelligence front and demands independent data verification.",
+      "era3": "Refuses to cede authority over strategic nuclear assets under any HORIZON protocol.",
+      "era4": "Will not accept post-invasion territorial or governance conditions."
+    },
+    "eventModifiers": [
+      { "eventId": "era2_military_coup",     "choiceId": "support_resistance", "successDelta": -2, "failDelta": -3 },
+      { "eventId": "era2_coalition_fracture","choiceId": "broker_peace",       "successDelta": 1,  "failDelta": -1 },
+      { "eventId": "era4_mass_defection",   "choiceId": "ultimatum",           "successDelta": 1,  "failDelta": -1 }
+    ]
+  },
+  {
+    "id": "delegate_india",
+    "nation": "India",
+    "flag": "🇮🇳",
+    "baseDisposition": 0,
+    "concernPool": {
+      "era2": "Wants guaranteed technology transfer as a condition of continued participation.",
+      "era3": "Demands representation on all HORIZON tactical planning boards.",
+      "era4": "Requires advance warning and infrastructure protection commitments for South Asia."
+    },
+    "eventModifiers": [
+      { "eventId": "era1_funding_crisis",    "choiceId": "emergency_reallocation", "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era1_funding_crisis",    "choiceId": "lobbying_blitz",          "successDelta": 1,  "failDelta": -1 },
+      { "eventId": "era2_splinter_program",  "choiceId": "negotiate",               "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era4_mass_defection",   "choiceId": "emergency_summit",        "successDelta": 1,  "failDelta": -1 }
+    ]
+  },
+  {
+    "id": "delegate_brazil",
+    "nation": "Brazil",
+    "flag": "🇧🇷",
+    "baseDisposition": 0,
+    "concernPool": {
+      "era2": "Requests equitable distribution of HORIZON research across the Global South.",
+      "era3": "Demands South American facility presence and proportional staffing.",
+      "era4": "Wants proportional Southern Hemisphere representation in final command authority."
+    },
+    "eventModifiers": [
+      { "eventId": "era2_coalition_fracture","choiceId": "support_stronger_side", "successDelta": -1, "failDelta": -1 },
+      { "eventId": "era4_mass_defection",   "choiceId": "ultimatum",              "successDelta": 0,  "failDelta": -2 }
+    ]
+  },
+  {
+    "id": "delegate_africa_union",
+    "nation": "African Union",
+    "flag": "🌍",
+    "baseDisposition": 1,
+    "concernPool": {
+      "era2": "Demands full coalition membership with equal voting rights on all strategic matters.",
+      "era3": "Requests civilian evacuation plans specifically covering AU member nations.",
+      "era4": "Demands binding post-invasion reconstruction commitments before final authorization."
+    },
+    "eventModifiers": [
+      { "eventId": "era2_military_coup",     "choiceId": "support_resistance",            "successDelta": 2,  "failDelta": -1 },
+      { "eventId": "era2_pandemic_scare",   "choiceId": "containment_support",           "successDelta": 1,  "failDelta": 0  },
+      { "eventId": "era3_public_crisis",    "choiceId": "controlled_partial_disclosure", "successDelta": 1,  "failDelta": 0  }
+    ]
+  },
+  {
+    "id": "delegate_pacific",
+    "nation": "Pacific Coalition",
+    "flag": "🌏",
+    "baseDisposition": 1,
+    "concernPool": {
+      "era2": "Concerned that ocean-based threat vectors are being systematically deprioritised.",
+      "era3": "Requests island-nation early warning infrastructure and naval defense integration.",
+      "era4": "Wants guaranteed evacuation routes and protocols for island-nation populations."
+    },
+    "eventModifiers": [
+      { "eventId": "era2_deep_space_relay", "choiceId": "full_investment",  "successDelta": 2,  "failDelta": 0  },
+      { "eventId": "era2_deep_space_relay", "choiceId": "pass",             "successDelta": -1, "failDelta": -1 },
+      { "eventId": "era4_mass_defection",   "choiceId": "emergency_summit", "successDelta": 1,  "failDelta": -1 }
+    ]
+  }
+]

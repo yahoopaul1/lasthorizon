@@ -1,0 +1,131 @@
+[
+  {
+    "id": "crisis_orbital",
+    "title": "CRISIS 1 OF 3",
+    "name": "Orbital Perimeter Breach",
+    "description": "Veil warships have breached the orbital defense grid. HORIZON's readiness rating determines whether our intercept systems hold.",
+    "resourceKey": "readiness",
+    "maxScore": 55,
+    "choices": [
+      {
+        "id": "full_intercept",
+        "label": "Full Intercept — Deploy Everything",
+        "description": "Commit all defense assets for maximum stopping power. High base success; burns reserves.",
+        "baseChance": 0.65,
+        "resourceScale": 0.30,
+        "requiresResearch": null,
+        "successScore": 55,
+        "successEffects": { "readiness": -80 },
+        "failEffects":    { "readiness": -200, "publicMorale": -20 }
+      },
+      {
+        "id": "targeted_strike",
+        "label": "Targeted Strike — Key Vessels Only",
+        "description": "Surgical strike on the lead ships. Moderate chance, conserves resources.",
+        "baseChance": 0.50,
+        "resourceScale": 0.35,
+        "requiresResearch": null,
+        "successScore": 40,
+        "successEffects": { "readiness": -40 },
+        "failEffects":    { "readiness": -120, "publicMorale": -15 }
+      },
+      {
+        "id": "fallback",
+        "label": "Tactical Withdrawal — Preserve Assets",
+        "description": "Pull back and let the outer perimeter fall. Guaranteed partial score; saves everything for later crises.",
+        "baseChance": 1.00,
+        "resourceScale": 0.00,
+        "requiresResearch": null,
+        "successScore": 20,
+        "successEffects": { "publicMorale": -10 },
+        "failEffects":    {}
+      }
+    ]
+  },
+  {
+    "id": "crisis_panic",
+    "title": "CRISIS 2 OF 3",
+    "name": "Global Panic Cascade",
+    "description": "World governments are fracturing. Civilian panic is destabilising HORIZON's coalition. Public morale is your only weapon here.",
+    "resourceKey": "publicMorale",
+    "maxScore": 50,
+    "choices": [
+      {
+        "id": "broadcast",
+        "label": "Emergency Broadcast — Full Truth",
+        "description": "Tell humanity everything. Shattering in the short term, but rallies survivors around a shared cause.",
+        "baseChance": 0.45,
+        "resourceScale": 0.50,
+        "requiresResearch": null,
+        "successScore": 50,
+        "successEffects": { "publicMorale": 20 },
+        "failEffects":    { "publicMorale": -40 }
+      },
+      {
+        "id": "stabilise",
+        "label": "Coordinated Stabilisation Campaign",
+        "description": "Deploy HORIZON's political network to suppress panic and restore order. Solid mid-tier outcome.",
+        "baseChance": 0.55,
+        "resourceScale": 0.35,
+        "requiresResearch": null,
+        "successScore": 35,
+        "successEffects": { "publicMorale": 5 },
+        "failEffects":    { "publicMorale": -20 }
+      },
+      {
+        "id": "martial_law",
+        "label": "Declare Emergency Powers",
+        "description": "Lock down civilian movement. Guarantees stability but at a severe long-term cost to morale.",
+        "baseChance": 1.00,
+        "resourceScale": 0.00,
+        "requiresResearch": null,
+        "successScore": 15,
+        "successEffects": { "publicMorale": -25 },
+        "failEffects":    {}
+      }
+    ]
+  },
+  {
+    "id": "crisis_nexus",
+    "title": "CRISIS 3 OF 3",
+    "name": "Veil Command Nexus Located",
+    "description": "Sensors have pinpointed the Veil command nexus. A decisive strike now could end the invasion — but only if HORIZON's intelligence networks are sharp enough to guide it.",
+    "resourceKey": "intel",
+    "maxScore": 60,
+    "choices": [
+      {
+        "id": "precision_strike",
+        "label": "Precision Strike — Nexus Elimination",
+        "description": "Full coordinated strike on the nexus. Requires deep intel. Penalised without advanced sensor research.",
+        "baseChance": 0.50,
+        "resourceScale": 0.45,
+        "requiresResearch": "sensor_array",
+        "successScore": 60,
+        "successEffects": { "intel": -60 },
+        "failEffects":    { "intel": -100, "readiness": -80 }
+      },
+      {
+        "id": "disruption",
+        "label": "Signal Disruption — Blind Their Command",
+        "description": "Jam Veil communications rather than destroy the nexus. Safer; buys time for follow-up.",
+        "baseChance": 0.60,
+        "resourceScale": 0.30,
+        "requiresResearch": null,
+        "successScore": 40,
+        "successEffects": {},
+        "failEffects":    { "intel": -40 }
+      },
+      {
+        "id": "observe_transmit",
+        "label": "Document and Transmit — Future Intelligence",
+        "description": "Capture everything, attack nothing. Guaranteed intel preservation for Review Mode analysis.",
+        "baseChance": 1.00,
+        "resourceScale": 0.00,
+        "requiresResearch": null,
+        "successScore": 18,
+        "successEffects": { "intel": 30 },
+        "failEffects":    {}
+      }
+    ]
+  }
+]

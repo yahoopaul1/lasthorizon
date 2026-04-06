@@ -1,0 +1,41 @@
+{
+  "roles": {
+    "scientist": {
+      "description": "Generates SP each year based on skill level. Can specialize in research branches.",
+      "spPerSkillLevel": 2,
+      "baseSkillRange": [1, 3]
+    },
+    "engineer": {
+      "description": "Reduces construction time for facilities. Enables advanced builds.",
+      "buildSpeedBonusPerSkill": 0.1,
+      "baseSkillRange": [1, 3]
+    },
+    "agent": {
+      "description": "Generates Intel passively and performs covert missions. Accumulates stress on missions.",
+      "intelPerSkillLevel": 1,
+      "maxStress": 100,
+      "stressPerMission": 15,
+      "baseSkillRange": [1, 2]
+    },
+    "politician": {
+      "description": "Improves council vote outcomes and stabilizes Public Morale.",
+      "moraleBonusPerSkill": 0.5,
+      "baseSkillRange": [1, 3]
+    }
+  },
+  "retirementAge": 70,
+  "retirementVariance": 5,
+  "startingRosterCount": 5,
+  "namePool": {
+    "scientist": ["Dr. Sarah Chen", "Prof. James Okafor", "Dr. Yuki Tanaka", "Dr. Amara Singh", "Prof. Carlos Reyes", "Dr. Leila Nazari", "Prof. Dmitri Volkov"],
+    "engineer": ["Elena Vasquez", "Marcus Webb", "Priya Nair", "Tom Bergmann", "Aiko Mori", "Sam Oduya", "Freya Lindqvist"],
+    "agent": ["Viktor Slade", "Maya Reeves", "Dax Hollis", "Rena Cortes", "Eli Marsh", "Zara Ndaba", "Cole Reinholt"],
+    "politician": ["Ambassador Liu", "Senator Hayes", "Minister Osei", "Chancellor Bauer", "Secretary Patel"]
+  },
+  "specializations": {
+    "scientist": ["Propulsion", "Weapons", "Biological Defense", "AI & Computation", "Field Resistance", "Social Cohesion"],
+    "engineer": ["Construction", "Energy Systems", "Fabrication", "Communications", "Structural"],
+    "agent": ["Infiltration", "Intelligence", "Combat", "Logistics", "Counter-Intel"],
+    "politician": ["Diplomacy", "Finance", "Public Relations", "Coalition Building"]
+  }
+}
