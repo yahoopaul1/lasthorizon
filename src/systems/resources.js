@@ -25,7 +25,7 @@ export const STARTING_RESOURCES = {
     perTick: 0
   },
   publicMorale: {
-    current: 75,
+    current: 0,
     max: 100,
     perTick: 0
   },
@@ -69,6 +69,25 @@ export const FACILITY_RESOURCE_RATES = {
 
 // Base annual funding stipend from HORIZON's founding coalition (before facilities).
 const BASE_FUNDING_PER_YEAR = 30;
+
+// ─── Morale multiplier ────────────────────────────────────────────────────────
+
+/**
+ * Returns the economy multiplier applied to all non-morale resources
+ * based on the current publicMorale value.
+ *   -100 to -50  → 25%
+ *    -49 to  -1  → 50%
+ *      0 to  10  → 90%
+ *     11 to  50  → 100% (no modifier)
+ *     51 to 100  → 125%
+ */
+export function getMoraleMultiplier(morale) {
+  if (morale <= -50)  return 0.25;
+  if (morale <    0)  return 0.50;
+  if (morale <=  10)  return 0.90;
+  if (morale <=  50)  return 1.00;
+  return 1.25;
+}
 
 // ─── Rate recalculation ────────────────────────────────────────────────────────
 
@@ -155,13 +174,22 @@ export function recalculateRates(state) {
 export function applyResourceTick(years, state) {
   recalculateRates(state);
 
-  for (const resource of Object.values(state.resources)) {
+  // Morale multiplier: applies to all resources EXCEPT morale itself
+  const mult = getMoraleMultiplier(state.resources.publicMorale.current);
+
+  for (const [key, resource] of Object.entries(state.resources)) {
     if (resource.perTick === 0) continue;
-    resource.current += resource.perTick * years;
+    const delta = key === 'publicMorale'
+      ? resource.perTick * years
+      : resource.perTick * years * mult;
+    resource.current += delta;
     if (resource.max !== null) {
       resource.current = Math.min(resource.current, resource.max);
     }
-    resource.current = Math.max(0, resource.current);
+    // publicMorale floors at -100; all others floor at 0
+    resource.current = key === 'publicMorale'
+      ? Math.max(-100, resource.current)
+      : Math.max(0, resource.current);
     resource.current = Math.round(resource.current * 10) / 10;
   }
 }
@@ -190,7 +218,10 @@ export function addResource(resourceKey, amount, state) {
   if (resource.max !== null) {
     resource.current = Math.min(resource.current, resource.max);
   }
-  resource.current = Math.max(0, resource.current);
+  // publicMorale can go negative (down to -100); all others floor at 0
+  resource.current = resourceKey === 'publicMorale'
+    ? Math.max(-100, resource.current)
+    : Math.max(0, resource.current);
   resource.current = Math.round(resource.current * 10) / 10;
 }
 

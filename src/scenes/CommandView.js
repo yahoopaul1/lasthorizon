@@ -18,7 +18,7 @@
 import Phaser from 'phaser';
 import { initGameState, getGameState } from '../systems/gamestate.js';
 import { advanceTime, ERAS, rollActionCost } from '../systems/timeline.js';
-import { recalculateRates } from '../systems/resources.js';
+import { recalculateRates, getMoraleMultiplier } from '../systems/resources.js';
 import { resolveEventChoice } from '../systems/events.js';
 import { buildSessionDelegates } from '../systems/council.js';
 import { startAmbient, stopAmbient, playSFX, setAudioEnabled, isAudioEnabled, playAudioFile } from '../systems/audio.js';
@@ -317,11 +317,27 @@ export class CommandView extends Phaser.Scene {
     const fmtVal  = n => String(Math.floor(n));
     const fmtRate = n => (n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1)) + '/yr';
 
+    const moraleMult = getMoraleMultiplier(resources.publicMorale.current);
+    const moraleModified = moraleMult !== 1.0;
+
     for (const key of ['funding', 'sp', 'intel', 'publicMorale', 'readiness']) {
       const r = resources[key];
-      this._hudRefs[key].setText(fmtVal(r.current) + (r.max ? `/${r.max}` : ''));
-      this._hudRefs[`${key}_rate`].setText(fmtRate(r.perTick));
+      // Show negative morale without cap; hide cap for readiness until it's reached
+      const showMax = r.max !== null && r.current >= r.max;
+      const valStr = r.current < 0
+        ? String(Math.floor(r.current))
+        : fmtVal(r.current) + (showMax ? `/${r.max}` : '');
+      this._hudRefs[key].setText(valStr);
+
+      const affected = moraleModified && key !== 'publicMorale';
+      const multLabel = affected
+        ? ` [×${moraleMult === 0.25 ? '.25' : moraleMult === 0.5 ? '.5' : moraleMult === 0.9 ? '.9' : '1.25'}]`
+        : '';
+      this._hudRefs[`${key}_rate`].setText(fmtRate(r.perTick) + multLabel);
+      this._hudRefs[`${key}_rate`].setColor(affected ? CLR.amber : CLR.teal);
     }
+    // Reset morale rate colour (morale itself is never asterisked)
+    this._hudRefs['publicMorale_rate'].setColor(CLR.teal);
 
     // Era
     const era = ERAS.find(e => e.era === timeline.currentEra) || ERAS[0];
@@ -1159,6 +1175,62 @@ export class CommandView extends Phaser.Scene {
     }
   }
 
+  // ─── Pixel portrait renderer ──────────────────────────────────────────────────
+
+  /**
+   * Draws a 28×28 procedural pixel portrait for a personnel card.
+   * Returns the graphics object (caller must push to _infoPanelItems).
+   */
+  _drawPersonnelPortrait(x, y, person) {
+    // Deterministic hash from name for visual variety
+    let nameHash = 0;
+    for (let i = 0; i < person.name.length; i++) nameHash = (nameHash * 31 + person.name.charCodeAt(i)) | 0;
+    const h = Math.abs(nameHash);
+
+    const ROLE_BG   = { scientist: 0x0d2e2e, engineer: 0x0d1e35, agent: 0x2e1a08, politician: 0x2e2a08 };
+    const ROLE_TRIM = { scientist: 0x4ecdc4, engineer: 0x7ab4e0, agent:  0xe09040, politician: 0xf7c948 };
+    const SKIN_TONES = [0xf5c5a3, 0xe8a882, 0xc67c52, 0x8d5524, 0xf1d4a8];
+    const HAIR_COLORS = [0x1a0a00, 0x3d2b1f, 0x8b6914, 0xe8c97a, 0xd4a0a0, 0x606060];
+
+    const bg   = ROLE_BG[person.role]   || 0x0d1b2a;
+    const trim = ROLE_TRIM[person.role] || 0x4ecdc4;
+    const skin = SKIN_TONES[h % SKIN_TONES.length];
+    const hair = HAIR_COLORS[(h >> 4) % HAIR_COLORS.length];
+
+    // S = pixel size (2px per logical pixel gives 14×14 grid in 28×28)
+    const S = 2;
+    const g = this.add.graphics();
+
+    // Background
+    g.fillStyle(bg, 1);
+    g.fillRect(x, y, 28, 28);
+
+    // Border (role trim colour)
+    g.lineStyle(1, trim, 1);
+    g.strokeRect(x, y, 28, 28);
+
+    // Hair (top 3 rows, cols 2-12)
+    g.fillStyle(hair, 1);
+    g.fillRect(x + 4,  y + 2, 20, S * 2);   // main hair band
+    g.fillRect(x + 2,  y + 4, 4,  S);        // left sideburn
+    g.fillRect(x + 22, y + 4, 4,  S);        // right sideburn
+
+    // Skin (face area)
+    g.fillStyle(skin, 1);
+    g.fillRect(x + 6, y + 6, 16, 14);        // face
+
+    // Eyes
+    g.fillStyle(0x111111, 1);
+    g.fillRect(x + 8,  y + 10, S, S);        // left eye
+    g.fillRect(x + 18, y + 10, S, S);        // right eye
+
+    // Role-coloured body/collar strip at bottom
+    g.fillStyle(trim, 0.6);
+    g.fillRect(x + 4, y + 21, 20, S * 2 + 1);
+
+    return g;
+  }
+
   // ─── Personnel panel ─────────────────────────────────────────────────────────
 
   _showPersonnelPanel() {
@@ -1200,27 +1272,35 @@ export class CommandView extends Phaser.Scene {
     // Active roster
     for (const p of active) {
       const roleColor = ROLE_CLR[p.role] || CLR.white;
+      const rowTop = y;
+
+      // Portrait (28×28) — push to _infoPanelItems so it gets cleaned up
+      const portrait = this._drawPersonnelPortrait(x, y, p);
+      this._infoPanelItems.push(portrait);
+
+      const tx = x + 34;  // text starts after portrait + gap
 
       // Name + role badge on one line
-      this._infoText(x, y, `${p.name}`, { fontSize: '12px', color: roleColor });
-      this._infoText(x + INFO_W - 120, y, `[${p.role.toUpperCase()}]`, {
+      this._infoText(tx, y + 2, `${p.name}`, { fontSize: '12px', color: roleColor });
+      this._infoText(tx + INFO_W - 150, y + 2, `[${p.role.toUpperCase()}]`, {
         fontSize: '10px', color: roleColor
       });
       y += 16;
 
       // Skill + age + specialization
       const stressStr = p.role === 'agent' ? `  Stress:${p.stress}%` : '';
-      this._infoText(x + 8, y, `Sk${p.skillLevel}  Age ${p.age}  ${p.specialization}${stressStr}`, {
+      this._infoText(tx, y, `Sk${p.skillLevel}  Age ${p.age}  ${p.specialization}${stressStr}`, {
         fontSize: '10px', color: CLR.lightGrey
       });
       y += 14;
 
-      // Resource contribution line
+      // Resource contribution + assignment bonus
       const contrib = this._getPersonContribStr(p, state);
       if (contrib) {
-        this._infoText(x + 16, y, contrib, { fontSize: '10px', color: CLR.teal });
+        this._infoText(tx, y, `⊕ ${contrib}`, { fontSize: '10px', color: CLR.teal });
       }
-      y += 16;
+      // Ensure we advance at least to cover the portrait height
+      y = Math.max(y + 14, rowTop + 32);
     }
 
     if (active.length === 0) {
@@ -1251,32 +1331,59 @@ export class CommandView extends Phaser.Scene {
     const x     = INFO_X + 14;
     let y       = INFO_Y + 44;
 
-    this._infoText(x, y, 'DECISION LOG', { fontSize: '12px', color: CLR.teal });
+    this._infoText(x, y, 'MISSION LOG', { fontSize: '12px', color: CLR.teal });
     y += 22;
 
-    const history = state.events.history;
-    if (history.length === 0) {
-      this._infoText(x, y, 'No events resolved yet.', { fontSize: '11px', color: CLR.grey });
+    // Build a combined, sorted list from both sources
+    const entries = [];
+
+    // Event history
+    for (const h of state.events.history) {
+      entries.push({ year: h.year, kind: 'event', data: h });
+    }
+
+    // Activity log (research, construction)
+    for (const a of (state.activityLog || [])) {
+      entries.push({ year: a.year, kind: a.type, data: a });
+    }
+
+    // Sort most recent first
+    entries.sort((a, b) => b.year - a.year);
+
+    if (entries.length === 0) {
+      this._infoText(x, y, 'No log entries yet.', { fontSize: '11px', color: CLR.grey });
       return;
     }
 
-    // Most recent first
-    for (const h of [...history].reverse().slice(0, 10)) {
-      this._infoText(x, y, `[${h.year}]  ${h.name}`, { fontSize: '12px', color: CLR.amber });
-      y += 16;
-      this._infoText(x + 8, y, `→ ${h.chosenLabel}`, { fontSize: '11px', color: CLR.teal });
-      y += 14;
+    const TYPE_CLR = { event: CLR.amber, research: '#7ab4e0', construction: CLR.green };
+    const TYPE_LBL = { event: 'EVENT', research: 'RESEARCH', construction: 'BUILD' };
 
-      // Show effects
-      const efxParts = Object.entries(h.effects || {})
-        .map(([k, v]) => `${v >= 0 ? '+' : ''}${v} ${k}`);
-      if (efxParts.length > 0) {
-        this._infoText(x + 8, y, efxParts.join('  '), {
-          fontSize: '10px', color: CLR.grey, wordWrap: { width: INFO_W - 36 }
-        });
-        y += 14;
+    for (const entry of entries.slice(0, 14)) {
+      const clr = TYPE_CLR[entry.kind] || CLR.white;
+      const lbl = TYPE_LBL[entry.kind] || entry.kind.toUpperCase();
+
+      if (entry.kind === 'event') {
+        const h = entry.data;
+        this._infoText(x, y, `[${h.year}]`, { fontSize: '10px', color: CLR.grey });
+        this._infoText(x + 42, y, `${lbl}`, { fontSize: '10px', color: clr });
+        this._infoText(x + 90, y, `${h.name}`, { fontSize: '10px', color: CLR.white, wordWrap: { width: INFO_W - 110 } });
+        y += 15;
+        this._infoText(x + 14, y, `→ ${h.chosenLabel}  ${h.success ? '✓' : '✗'}`, { fontSize: '10px', color: clr });
+        y += 13;
+        const efxParts = Object.entries(h.effects || {}).map(([k, v]) => `${v >= 0 ? '+' : ''}${v} ${k}`);
+        if (efxParts.length > 0) {
+          this._infoText(x + 14, y, efxParts.join('  '), { fontSize: '9px', color: CLR.grey, wordWrap: { width: INFO_W - 36 } });
+          y += 13;
+        }
+      } else {
+        const a = entry.data;
+        this._infoText(x, y, `[${a.year}]`, { fontSize: '10px', color: CLR.grey });
+        this._infoText(x + 42, y, `${lbl}`, { fontSize: '10px', color: clr });
+        this._infoText(x + 90, y, `${a.text}`, { fontSize: '10px', color: CLR.white, wordWrap: { width: INFO_W - 110 } });
+        y += 15;
       }
-      y += 8;
+
+      y += 5;
     }
   }
 
@@ -1695,13 +1802,19 @@ export class CommandView extends Phaser.Scene {
     }
     if (result.completedResearch) {
       this._appendNotice(`  RESEARCH COMPLETE: ${result.completedResearch.name}`);
+      const st2 = getGameState();
+      st2.activityLog.push({ year: st2.timeline.currentYear, type: 'research', text: `Research complete: ${result.completedResearch.name}` });
     }
     if (result.completedConstruction) {
       const cc = result.completedConstruction;
       if (cc.type === 'build' && cc.facility) {
         this._appendNotice(`  CONSTRUCTION COMPLETE: ${cc.facility.name} is now operational.`);
+        const st3 = getGameState();
+        st3.activityLog.push({ year: st3.timeline.currentYear, type: 'construction', text: `${cc.facility.name} constructed` });
       } else if (cc.type === 'upgrade' && cc.facility) {
         this._appendNotice(`  UPGRADE COMPLETE: ${cc.facility.name} is now Level ${cc.facility.level}.`);
+        const st3 = getGameState();
+        st3.activityLog.push({ year: st3.timeline.currentYear, type: 'construction', text: `${cc.facility.name} upgraded to Level ${cc.facility.level}` });
       }
       recalculateRates(getGameState());
       this._refreshGrid();

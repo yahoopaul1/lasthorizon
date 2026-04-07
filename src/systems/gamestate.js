@@ -38,6 +38,9 @@ export function initGameState(savedState = null) {
     if (!savedState.council) {
       savedState.council = { sessions: [], currentDelegates: [] };
     }
+    if (!savedState.activityLog) {
+      savedState.activityLog = [];
+    }
     _state = savedState;
   } else {
     _state = createFreshState();
@@ -124,6 +127,8 @@ function createFreshState() {
     council: {
       sessions:         [],   // completed session records (appended by council.js)
       currentDelegates: []    // runtime delegates for the active/upcoming session
-    }
+    },
+
+    activityLog: []   // timestamped entries: { year, type, text }
   };
 }
