@@ -1178,7 +1178,8 @@ export class CommandView extends Phaser.Scene {
   // ─── Pixel portrait renderer ──────────────────────────────────────────────────
 
   /**
-   * Draws a 28×28 procedural pixel portrait for a personnel card.
+   * Draws a 32×32 moody side-lit pixel portrait.
+   * Warm amber figure against cool dark background — inspired by low-res scan aesthetic.
    * Returns the graphics object (caller must push to _infoPanelItems).
    */
   _drawPersonnelPortrait(x, y, person) {
@@ -1187,46 +1188,116 @@ export class CommandView extends Phaser.Scene {
     for (let i = 0; i < person.name.length; i++) nameHash = (nameHash * 31 + person.name.charCodeAt(i)) | 0;
     const h = Math.abs(nameHash);
 
-    const ROLE_BG   = { scientist: 0x0d2e2e, engineer: 0x0d1e35, agent: 0x2e1a08, politician: 0x2e2a08 };
-    const ROLE_TRIM = { scientist: 0x4ecdc4, engineer: 0x7ab4e0, agent:  0xe09040, politician: 0xf7c948 };
-    const SKIN_TONES = [0xf5c5a3, 0xe8a882, 0xc67c52, 0x8d5524, 0xf1d4a8];
-    const HAIR_COLORS = [0x1a0a00, 0x3d2b1f, 0x8b6914, 0xe8c97a, 0xd4a0a0, 0x606060];
-
-    const bg   = ROLE_BG[person.role]   || 0x0d1b2a;
-    const trim = ROLE_TRIM[person.role] || 0x4ecdc4;
-    const skin = SKIN_TONES[h % SKIN_TONES.length];
-    const hair = HAIR_COLORS[(h >> 4) % HAIR_COLORS.length];
-
-    // S = pixel size (2px per logical pixel gives 14×14 grid in 28×28)
-    const S = 2;
+    // Each "macro pixel" is 4×4 — gives an 8×8 logical grid in 32×32px
+    const P = 4;
     const g = this.add.graphics();
 
-    // Background
-    g.fillStyle(bg, 1);
-    g.fillRect(x, y, 28, 28);
+    // ── Palette ──────────────────────────────────────────────────────────────
+    // 12 distinct dark background pairs — picked by hash, independent of role
+    const BG_OPTIONS = [
+      [0x071420, 0x0c1e30],   // deep navy
+      [0x071428, 0x0a1e38],   // midnight blue
+      [0x0a0a20, 0x141428],   // dark indigo
+      [0x0a0718, 0x140e28],   // deep violet
+      [0x071414, 0x0c2020],   // dark teal
+      [0x060f18, 0x0d1a28],   // steel night
+      [0x0c0c0c, 0x181818],   // near-black
+      [0x100710, 0x1e0e1e],   // dark plum
+      [0x080f08, 0x101810],   // dark forest
+      [0x100c08, 0x201810],   // dark charcoal-brown
+      [0x0a0610, 0x160c20],   // dark slate-purple
+      [0x060a10, 0x101828],   // abyss blue
+    ];
+    const bgPalette = BG_OPTIONS[(h >> 8) % BG_OPTIONS.length];
 
-    // Border (role trim colour)
-    g.lineStyle(1, trim, 1);
-    g.strokeRect(x, y, 28, 28);
+    // 10 human skin tone sets across the full range — moody side-lit
+    const FIGURE_PALETTES = [
+      { lit: 0xe07830, mid: 0xb05820, shd: 0x582808, hi: 0xf09848 }, // warm amber
+      { lit: 0xc86830, mid: 0xa04820, shd: 0x4a2010, hi: 0xe08840 }, // rust-brown
+      { lit: 0xd07028, mid: 0xa85018, shd: 0x502408, hi: 0xec9040 }, // burnt orange
+      { lit: 0xb86030, mid: 0x904020, shd: 0x441e0c, hi: 0xd08040 }, // terracotta
+      { lit: 0xd4a870, mid: 0xb08050, shd: 0x603818, hi: 0xecc890 }, // light tan
+      { lit: 0x9a6840, mid: 0x784830, shd: 0x3a2010, hi: 0xb88050 }, // medium brown
+      { lit: 0x7a4828, mid: 0x5a3018, shd: 0x280e04, hi: 0x9a6038 }, // deep brown
+      { lit: 0xa08850, mid: 0x786030, shd: 0x382810, hi: 0xc8b070 }, // antique gold
+      { lit: 0xc89060, mid: 0xa06840, shd: 0x502c10, hi: 0xe0b080 }, // warm beige
+      { lit: 0x885030, mid: 0x663820, shd: 0x30180a, hi: 0xa87040 }, // dark warm brown
+    ];
+    const wp = FIGURE_PALETTES[h % FIGURE_PALETTES.length];
 
-    // Hair (top 3 rows, cols 2-12)
-    g.fillStyle(hair, 1);
-    g.fillRect(x + 4,  y + 2, 20, S * 2);   // main hair band
-    g.fillRect(x + 2,  y + 4, 4,  S);        // left sideburn
-    g.fillRect(x + 22, y + 4, 4,  S);        // right sideburn
+    // 10 hair options — from near-black to dark warm/cool tones
+    const HAIR_OPTIONS = [
+      0x100806, 0x1c0e08, 0x0c0c10, 0x181208,
+      0x080810, 0x140c04, 0x0e0e0e, 0x160810,
+      0x0c1008, 0x181006
+    ];
+    const HAIR = HAIR_OPTIONS[(h >> 4) % HAIR_OPTIONS.length];
 
-    // Skin (face area)
-    g.fillStyle(skin, 1);
-    g.fillRect(x + 6, y + 6, 16, 14);        // face
+    // Eye accent — small bright glint (role-tinted)
+    const EYE_GLINT = { scientist: 0x4ecdc4, engineer: 0x6090d0, agent: 0xe04040, politician: 0xd4b040 };
+    const eyeGlint = EYE_GLINT[person.role] || 0x4ecdc4;
 
-    // Eyes
-    g.fillStyle(0x111111, 1);
-    g.fillRect(x + 8,  y + 10, S, S);        // left eye
-    g.fillRect(x + 18, y + 10, S, S);        // right eye
+    // ── Portrait grid — 8 cols × 8 rows, each cell is P×P px ─────────────
+    // Side-lit: left side in shadow (shd/mid), right side in lit/highlight
+    // B=bg, D=dark-bg-variant, H=hair, S=shadow-face, M=mid-face, L=lit-face, K=highlight, E=eye-shadow, G=eye-glint, N=neck
+    const B=0, D=1, H=2, S=3, M=4, L=5, K=6, E=7, G=8, N=9;
+    const grid = [
+      [B, B, D, H, H, D, B, B],   // row 0 — top bg + hair crown
+      [B, D, H, H, H, H, D, B],   // row 1 — hair
+      [B, H, H, M, L, H, D, B],   // row 2 — hairline / upper face
+      [D, H, S, M, L, K, H, B],   // row 3 — upper face (shadow left, lit right)
+      [D, S, E, M, L, K, H, B],   // row 4 — eye row
+      [D, S, S, M, L, L, D, B],   // row 5 — cheek / nose
+      [B, D, S, N, M, L, D, B],   // row 6 — mouth / chin
+      [B, B, D, S, N, D, B, B],   // row 7 — neck / bottom
+    ];
 
-    // Role-coloured body/collar strip at bottom
-    g.fillStyle(trim, 0.6);
-    g.fillRect(x + 4, y + 21, 20, S * 2 + 1);
+    // Vary the grid slightly with name hash — flip lit/shadow side for half the roster
+    const flipLR = (h >> 6) % 2 === 1;
+
+    const COLORS = [
+      bgPalette[0],          // 0 B  dark bg
+      bgPalette[1],          // 1 D  slightly lighter bg
+      HAIR,                  // 2 H  hair
+      wp.shd,                // 3 S  deep shadow face
+      wp.mid,                // 4 M  mid face
+      wp.lit,                // 5 L  lit face
+      wp.hi,                 // 6 K  highlight
+      0x1a0808,              // 7 E  eye socket dark
+      eyeGlint,              // 8 G  eye glint (unused in grid — drawn separately)
+      wp.mid,                // 9 N  neck (same as mid)
+    ];
+
+    // Draw background fill first
+    g.fillStyle(bgPalette[0], 1);
+    g.fillRect(x, y, 32, 32);
+
+    // Draw each macro pixel
+    for (let row = 0; row < 8; row++) {
+      for (let col = 0; col < 8; col++) {
+        const actualCol = flipLR ? (7 - col) : col;
+        const colorIdx  = grid[row][actualCol];
+        const color     = COLORS[colorIdx];
+        g.fillStyle(color, 1);
+        g.fillRect(x + col * P, y + row * P, P, P);
+      }
+    }
+
+    // Eye glint — 2×2 bright pixel on the lit side of eye row
+    const glintCol = flipLR ? 2 : 5;
+    g.fillStyle(eyeGlint, 0.9);
+    g.fillRect(x + glintCol * P, y + 4 * P, 2, 2);
+
+    // Subtle scanline overlay — every other row darkened slightly
+    g.fillStyle(0x000000, 0.15);
+    for (let row = 0; row < 8; row += 2) {
+      g.fillRect(x, y + row * P + P - 1, 32, 1);
+    }
+
+    // Border — thin, role-coloured
+    const BORDER_CLR = { scientist: 0x2a5a58, engineer: 0x284468, agent: 0x4a2018, politician: 0x4a4010 };
+    g.lineStyle(1, BORDER_CLR[person.role] || 0x1e3a50, 1);
+    g.strokeRect(x, y, 32, 32);
 
     return g;
   }
@@ -1278,7 +1349,7 @@ export class CommandView extends Phaser.Scene {
       const portrait = this._drawPersonnelPortrait(x, y, p);
       this._infoPanelItems.push(portrait);
 
-      const tx = x + 34;  // text starts after portrait + gap
+      const tx = x + 38;  // text starts after 32px portrait + gap
 
       // Name + role badge on one line
       this._infoText(tx, y + 2, `${p.name}`, { fontSize: '12px', color: roleColor });
@@ -1300,7 +1371,7 @@ export class CommandView extends Phaser.Scene {
         this._infoText(tx, y, `⊕ ${contrib}`, { fontSize: '10px', color: CLR.teal });
       }
       // Ensure we advance at least to cover the portrait height
-      y = Math.max(y + 14, rowTop + 32);
+      y = Math.max(y + 14, rowTop + 36);
     }
 
     if (active.length === 0) {
