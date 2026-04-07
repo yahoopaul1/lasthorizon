@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vite-dev",
+      "runtimeExecutable": "C:\\Windows\\System32\\cmd.exe",
+      "runtimeArgs": ["/c", "C:\\Users\\paulshriver\\Desktop\\game-design-cluade-experiment\\node_modules\\.bin\\vite.cmd", "--port", "5173"],
+      "port": 5173
+    }
+  ]
+}

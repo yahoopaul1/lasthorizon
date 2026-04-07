@@ -2131,11 +2131,6 @@ export class CommandView extends Phaser.Scene {
       this._appendNotice(ok ? 'Game saved.' : 'Save failed!');
     });
 
-    this._makeBtn(110, rowB, '[ DEBUG ]', () => {
-      saveGame(getGameState());
-      this.scene.start('BootScene');
-    });
-
     // Advance time buttons: +1yr / +5yr / +10yr / +20yr
     const advBtns = [
       { label: '+1 YR',  years: 1  },

@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd /c \"python --version\")",
+      "Bash(cmd /c \"where python\")",
+      "Bash(node --version)",
+      "Bash(node -e \":*)",
+      "Bash(powershell -Command \"Get-Command python, python3, node, java, ruby, perl, php 2>&1 | Select-Object Name, Source\")",
+      "Bash(powershell -Command \":*)",
+      "Bash(powershell -Command \"Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\(''C:\\\\Users\\\\paulshriver\\\\Downloads\\\\The_Last_Horizon_GDD.docx''\\); $zip.Entries | Select-Object FullName\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::OpenRead\\(''C:\\\\Users\\\\paulshriver\\\\Downloads\\\\The_Last_Horizon_GDD.docx''\\).Entries | Select-Object FullName\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \":*)",
+      "Bash(perl -MXML::Simple -e ':*)",
+      "Bash(perl -e ':*)",
+      "Bash(npm install)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npx vite build)",
+      "Bash(where node)",
+      "Bash(where npx)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(curl -s \"http://localhost:5173/src/scenes/CommandView.js\")",
+      "Bash(ls \"C:\\\\Users\\\\paulshriver\\\\.claude\\\\projects\\\\C--Users-paulshriver-Desktop-game-design-cluade-experiment\\\\memory\"\" 2>/dev/null || echo \"No memory dir \")",
+      "Bash(\"C:/Program Files/nodejs/npx.cmd\" vite build)",
+      "Bash(grep -c \"rushConstruction\\\\|assignPersonnel\\\\|unassignPersonnel\\\\|queueOperation\\\\|completeOperation\\\\|communications_array\\\\|medical_bay\\\\|armory\\\\|power_grid\" dist/assets/index-*.js)",
+      "Bash(grep -o \"rushConstruction\\\\|assignPersonnel\\\\|unassignPersonnel\\\\|queueOperation\\\\|completeOperation\\\\|communications_array\\\\|medical_bay\\\\|armory\\\\|power_grid\" dist/assets/index-*.js)",
+      "Bash(ls /c/Users/paulshriver/Desktop/game-design-cluade-experiment/node_modules/.bin/vite*)",
+      "Bash(cmd.exe /c \"for %i in \\(\"\"C:\\\\Program Files\\\\nodejs\\\\node.exe\"\"\\) do @echo %~si\")",
+      "Bash(cmd.exe /c \"dir /x \"\"C:\\\\Program Files\\\\nodejs\"\"\")",
+      "Bash(cmd /c \"dir /x C:\\\\PROGRA~1\")",
+      "Bash(node_modules.binvite.cmd build)",
+      "Bash(cmd.exe /c \"node_modules\\\\.bin\\\\vite.cmd build\")",
+      "Bash(cmd.exe /c \"cd /d C:\\\\Users\\\\paulshriver\\\\Desktop\\\\game-design-cluade-experiment && node_modules\\\\.bin\\\\vite.cmd build 2>&1\")",
+      "Bash(node node_modules/vite/bin/vite.js build)",
+      "Bash(npm run build)"
+    ]
+  }
+}
